@@ -3,6 +3,12 @@
 All notable changes to `janzeer-sdk` are documented here ([Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 [SemVer](https://semver.org/)). The public API surface is pinned by `*/api/*.api` (binary-compatibility-validator).
 
+## 0.1.14 — 2026-12-06
+
+Verified against node **0.1.16** (API 1.1.0 / protocol 3.4.0). No library change.
+
+- `SpecVersion.NODE` is **0.1.16** (node 0.1.16: reliability release for operators — the embedded database repairs itself and keeps a daily snapshot, a validator that falls behind catches up; API 1.1.0 and the wire protocol are unchanged, so nothing changes for applications).
+
 ## 0.1.13 — 2026-11-25
 
 Verified against node **0.1.15** (API 1.1.0 / protocol 3.4.0). No library change.
