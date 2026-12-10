@@ -1,6 +1,6 @@
 # janzeer-sdk (Kotlin / JVM / Android)
 
-Official Kotlin SDK for the [Janzeer](https://janzeer.org) blockchain — a stake-free, permissionless Layer-1
+Official Kotlin SDK for the [Janzeer](https://janzeer.org) blockchain — a permissionless Layer-1
 with instant finality. Wallet keys and signing, transaction builders, a typed REST client, JSON-RPC over HTTP
 and WebSocket subscriptions. Java-friendly (static factories, overloads, no Kotlin-only types in signatures),
 Android-safe (BouncyCastle lightweight API, minSdk 26). Non-custodial by construction: keys never leave your
@@ -11,8 +11,8 @@ process, the node only verifies.
 
 ```kotlin
 dependencies {
-    implementation("org.janzeer:janzeer-sdk-client:0.1.14")   // REST + JSON-RPC + WS (pulls janzeer-sdk-core)
-    // implementation("org.janzeer:janzeer-sdk-core:0.1.14")  // keys, signing, builders only (no networking)
+    implementation("org.janzeer:janzeer-sdk-client:0.1.15")   // REST + JSON-RPC + WS (pulls janzeer-sdk-core)
+    // implementation("org.janzeer:janzeer-sdk-core:0.1.15")  // keys, signing, builders only (no networking)
 }
 ```
 
@@ -30,7 +30,7 @@ builds any tag of this repository on demand, unsigned:
 
 ```kotlin
 repositories { mavenCentral(); maven("https://jitpack.io") }
-dependencies { implementation("com.github.janzeerOrg.janzeer-sdk-kotlin:janzeer-sdk-client:v0.1.14") }
+dependencies { implementation("com.github.janzeerOrg.janzeer-sdk-kotlin:janzeer-sdk-client:v0.1.15") }
 ```
 
 ## 60-second quickstart
