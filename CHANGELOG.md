@@ -3,6 +3,15 @@
 All notable changes to `janzeer-sdk` are documented here ([Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 [SemVer](https://semver.org/)). The public API surface is pinned by `*/api/*.api` (binary-compatibility-validator).
 
+## 0.1.16 — 2026-12-22
+
+Verified against node **0.1.16** (API 1.1.0 / protocol 3.4.0).
+
+- **Fixed: `Amounts.formatJnz` printed `-0 JNZ`.** A negative amount that is zero after the cut (`formatJnz("-0.001", decimals = 2)`, or `"-0"`) now prints `0 JNZ`. Amounts that are not zero keep their sign.
+- **`formatJnz` with a negative `decimals` throws `IllegalArgumentException`.** It used to fail with a `StringIndexOutOfBoundsException`, or pass silently for an amount without a fraction.
+- **Shared formatting vectors.** `amount-format-vectors.json` from the conformance repository is vendored and tested: 45 formatting cases, 12 inputs that must be rejected, 8 parsing cases. All five SDKs print the same strings.
+- **Android sample app.** `examples/android/` is a read-only sample app by an outside contributor (#15).
+
 ## 0.1.15 — 2026-12-10
 
 Verified against node **0.1.16** (API 1.1.0 / protocol 3.4.0). No library change.

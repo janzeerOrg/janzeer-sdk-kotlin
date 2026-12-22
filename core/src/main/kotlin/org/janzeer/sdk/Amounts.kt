@@ -41,15 +41,18 @@ public object Amounts {
     /** Exact [BigDecimal] of an amount. */
     @JvmStatic public fun toBigDecimal(amount: Any): BigDecimal = BigDecimal(normalize(amount))
 
-    /** Human-readable JNZ amount: `formatJnz("1.50000000")` → `"1.5 JNZ"`. Truncates beyond [decimals]. */
+    /** Human-readable JNZ amount: `formatJnz("1.50000000")` → `"1.5 JNZ"`. Truncates beyond [decimals]; a negative [decimals] throws [IllegalArgumentException]; an amount that is zero after the cut carries no minus sign. */
     @JvmStatic @JvmOverloads public fun formatJnz(amount: Any, decimals: Int = Janzeer.DECIMALS, trim: Boolean = true, ticker: Boolean = true, group: Boolean = false): String {
+        require(decimals >= 0) { "decimals must be 0 or more, got $decimals" }
         val s = normalize(amount)
-        val neg = s.startsWith("-")
+        var neg = s.startsWith("-")
         val t = if (neg) s.substring(1) else s
         val dot = t.indexOf('.')
         var intPart = if (dot < 0) t else t.substring(0, dot)
         var frac = if (dot < 0) "" else t.substring(dot + 1)
         if (frac.length > decimals) frac = frac.substring(0, decimals)
+        // what is left after the cut is zero: "-0 JNZ" is not an amount anyone has
+        if (neg && (intPart + frac).all { it == '0' }) neg = false
         if (trim) frac = frac.trimEnd('0') else if (frac.length < decimals) frac = frac.padEnd(decimals, '0')
         if (group) intPart = intPart.reversed().chunked(3).joinToString(",").reversed()
         val out = (if (neg) "-" else "") + intPart + (if (frac.isEmpty()) "" else ".$frac")
