@@ -9,7 +9,7 @@ plugins {
 
 allprojects {
     group = "org.janzeer"
-    version = "0.1.16"
+    version = "0.1.17"
 }
 
 apiValidation { ignoredProjects += listOf("examples") }
