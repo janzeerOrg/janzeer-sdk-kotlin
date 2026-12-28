@@ -111,6 +111,16 @@
    "expected": "1,234.5"
   },
   {
+   "amount": "012.5",
+   "group": true,
+   "expected": "012.5 JNZ"
+  },
+  {
+   "amount": "001234.5",
+   "group": true,
+   "expected": "001,234.5 JNZ"
+  },
+  {
    "amount": "100",
    "group": true,
    "expected": "100 JNZ"
